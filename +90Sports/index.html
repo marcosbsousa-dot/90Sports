@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>+90 Sports - Loja de Camisas de Time</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- FAIXA DE AVISO (topo da página) -->
+    <div class="faixa-aviso">
+        Frete grátis em compras acima de R$ 299 · Parcele em até 10x sem juros
+    </div>
+
+    <!-- CABEÇALHO: logo + barra de pesquisa + carrinho -->
+    <header id="topo">
+        <div class="cabecalho">
+            <a href="#inicio" class="logo">+90<span>Sports</span></a>
+
+            <!-- BARRA DE PESQUISA (usa formulário como no form01.html) -->
+            <form class="busca" id="form-busca" action="#catalogo" method="get">
+                <input type="search" id="campo-busca" name="q"
+                       placeholder="Buscar time, seleção ou jogador..."
+                       aria-label="Buscar camisas">
+                <button type="submit">Buscar</button>
+            </form>
+
+            <a href="#catalogo" class="carrinho" aria-label="Carrinho de compras">
+                🛒 <span id="contador-carrinho">0</span>
+            </a>
+        </div>
+
+        <!-- MENU DE CATEGORIAS -->
+        <nav class="menu">
+            <ul class="menu-lista">
+                <li><a href="#inicio">Início</a></li>
+                <li><a href="#catalogo" data-filtro="todos">Todas as camisas</a></li>
+                <li><a href="#catalogo" data-filtro="brasileirao">Brasileirão</a></li>
+                <li><a href="#catalogo" data-filtro="europeus">Europeus</a></li>
+                <li><a href="#catalogo" data-filtro="selecoes">Seleções</a></li>
+                <li><a href="#contato" class="btn-destaque">Fale conosco</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <!-- HERO: banner principal -->
+        <section id="inicio" class="hero">
+            <div class="hero-texto">
+                <h1>Vista a camisa do seu time</h1>
+                <p>Modelos 2026 de clubes brasileiros, europeus e seleções, com entrega para todo o Brasil.</p>
+                <a href="#catalogo" class="btn-primario">Ver o catálogo</a>
+            </div>
+            <div class="hero-numero" aria-hidden="true">+90</div>
+        </section>
+
+        <!-- BENEFÍCIOS -->
+        <section class="beneficios">
+            <div class="beneficio">
+                <strong>Entrega rápida</strong>
+                <span>Envio em até 24 horas úteis</span>
+            </div>
+            <div class="beneficio">
+                <strong>Troca grátis</strong>
+                <span>Tamanho errado? Trocamos em 30 dias</span>
+            </div>
+            <div class="beneficio">
+                <strong>Pagamento seguro</strong>
+                <span>Pix, boleto e cartão em 10x</span>
+            </div>
+        </section>
+
+        <!-- CATÁLOGO -->
+        <section id="catalogo" class="secao-catalogo">
+            <h2 class="titulo-secao">Catálogo</h2>
+
+            <!-- Botões de filtro por categoria -->
+            <div class="filtros">
+                <button class="filtro ativo" data-filtro="todos">Todas</button>
+                <button class="filtro" data-filtro="brasileirao">Brasileirão</button>
+                <button class="filtro" data-filtro="europeus">Europeus</button>
+                <button class="filtro" data-filtro="selecoes">Seleções</button>
+            </div>
+
+            <p id="resultado-info" class="resultado-info">Mostrando 10 camisas</p>
+
+            <div class="produtos" id="lista-produtos">
+
+                <!-- Produto 1 -->
+                <article class="produto" data-categoria="brasileirao" data-nome="Flamengo Rubro-Negra">
+                    <div class="foto"><img src="imagens/flamengo.jpg" alt="Camisa do Flamengo" loading="lazy"></div>
+                    <div class="info">
+                        <h3>Flamengo I 2026</h3>
+                        <p class="descricao">Listras rubro-negras, tecido leve</p>
+                        <span class="preco-antigo">R$ 349,90</span>
+                        <span class="preco">R$ 299,90</span>
+                        <span class="parcelas">ou 10x de R$ 29,99</span>
+                        <button class="btn-comprar">Adicionar ao carrinho</button>
+                    </div>
+                </article>
+                
+                <!-- Produto 2 -->
+                <article class="produto" data-categoria="brasileirao" data-nome="Flamengo Branca">
+                    <div class="foto"><img src="imagens/flamengo2.jpg" alt="Camisa do Flamengo" loading="lazy"></div>
+                    <div class="info">
+                        <h3>Flamengo II 2026</h3>
+                        <p class="descricao">Camisa branca com listras rubro negras</p>
+                        <span class="preco-antigo">R$ 349,90</span>
+                        <span class="preco">R$ 299,90</span>
+                        <span class="parcelas">ou 10x de R$ 29,99</span>
+                        <button class="btn-comprar">Adicionar ao carrinho</button>
+                    </div>
+                </article>
+
+                <!-- Produto 3 -->
+                <article class="produto" data-categoria="brasileirao" data-nome="Corinthians Branca">
+                    <div class="foto"><img src="imagens/corinthians.jpg" alt="Camisa do Corinthians" loading="lazy"></div>
+                    <div class="info">
+                        <h3>Corinthians I 2026</h3>
+                        <p class="descricao">Clássica branca com detalhes pretos</p>
+                        <span class="preco">R$ 279,90</span>
+                        <span class="parcelas">ou 10x de R$ 27,99</span>
+                        <button class="btn-comprar">Adicionar ao carrinho</button>
+                    </div>
+                </article>
+
+                <!-- Produto 4 -->
+                <article class="produto" data-categoria="brasileirao" data-nome="Corinthians Preto">
+                    <div class="foto"><img src="imagens/corinthians2.jpg" alt="Camisa do Corinthians" loading="lazy"></div>
+                    <div class="info">
+                        <h3>Corinthians II 2026</h3>
+                        <p class="descricao">Camisa preta com listras brancas</p>
+                        <span class="preco">R$ 279,90</span>
+                        <span class="parcelas">ou 10x de R$ 27,99</span>
+                        <button class="btn-comprar">Adicionar ao carrinho</button>
+                    </div>
+                </article>
+
+                <!-- Produto 5 -->
+                <article class="produto" data-categoria="brasileirao" data-nome="Palmeiras Verde">
+                    <div class="foto"><img src="imagens/palmeiras.jpg" alt="Camisa do Palmeiras" loading="lazy"></div>
+                    <div class="info">
+                        <h3>Palmeiras I 2026</h3>
+                        <p class="descricao">Verde profundo, vermelho nas laterais</p>
+                        <span class="preco-antigo">R$ 329,90</span>
+                        <span class="preco">R$ 289,90</span>
+                        <span class="parcelas">ou 10x de R$ 28,99</span>
+                        <button class="btn-comprar">Adicionar ao carrinho</button>
+                    </div>
+                </article>
+
+                <!-- Produto 6 -->
+                <article class="produto" data-categoria="brasileirao" data-nome="Palmeiras Branca">
+                    <div class="foto"><img src="imagens/palmeiras2.jpg" alt="Camisa do Palmeiras" loading="lazy"></div>
+                    <div class="info">
+                        <h3>Palmeiras II 2026</h3>
+                        <p class="descricao">Branca com gola retrô</p>
+                        <span class="preco-antigo">R$ 329,90</span>
+                        <span class="preco">R$ 289,90</span>
+                        <span class="parcelas">ou 10x de R$ 28,99</span>
+                        <button class="btn-comprar">Adicionar ao carrinho</button>
+                    </div>
+                </article>
+
+                <!-- Produto 7 -->
+                <article class="produto" data-categoria="brasileirao" data-nome="São Paulo Tricolor">
+                    <div class="foto"><img src="imagens/saopaulo.jpg" alt="Camisa do São Paulo" loading="lazy"></div>
+                    <div class="info">
+                        <h3>São Paulo I 2026</h3>
+                        <p class="descricao">Branca com faixas tricolores</p>
+                        <span class="preco">R$ 269,90</span>
+                        <span class="parcelas">ou 10x de R$ 26,99</span>
+                        <button class="btn-comprar">Adicionar ao carrinho</button>
+                    </div>
+                </article>
+
+                <!-- Produto 8 -->
+                <article class="produto" data-categoria="brasileirao" data-nome="São Paulo Tricolor">
+                    <div class="foto"><img src="imagens/saopaulo2.jpg" alt="Camisa do São Paulo" loading="lazy"></div>
+                    <div class="info">
+                        <h3>São Paulo II 2026</h3>
+                        <p class="descricao">Camisa com as linhas verticais em tricolor</p>
+                        <span class="preco">R$ 269,90</span>
+                        <span class="parcelas">ou 10x de R$ 26,99</span>
+                        <button class="btn-comprar">Adicionar ao carrinho</button>
+                    </div>
+                </article>
+
+                <!-- Produto 9 -->
+                <article class="produto" data-categoria="brasileirao" data-nome="Vasco Cruz de Malta">
+                    <div class="foto"><img src="imagens/vasco.jpg" alt="Camisa do Vasco" loading="lazy"></div>
+                    <div class="info">
+                        <h3>Vasco I 2026</h3>
+                        <p class="descricao">Preta com faixa diagonal branca</p>
+                        <span class="preco">R$ 259,90</span>
+                        <span class="parcelas">ou 10x de R$ 25,99</span>
+                        <button class="btn-comprar">Adicionar ao carrinho</button>
+                    </div>
+                </article>
+
+                <!-- Produto 10 -->
+                <article class="produto" data-categoria="brasileirao" data-nome="Vasco Cruz de Malta">
+                    <div class="foto"><img src="imagens/vasco2.jpg" alt="Camisa do Vasco" loading="lazy"></div>
+                    <div class="info">
+                        <h3>Vasco II 2026</h3>
+                        <p class="descricao">Branca com faixa diagonal preta</p>
+                        <span class="preco">R$ 259,90</span>
+                        <span class="parcelas">ou 10x de R$ 25,99</span>
+                        <button class="btn-comprar">Adicionar ao carrinho</button>
+                    </div>
+                </article>
+
+                <!-- Produto 11 -->
+                <article class="produto" data-categoria="europeus" data-nome="Real Madrid Branca">
+                    <div class="foto"><img src="imagens/realmadrid.jpg" alt="Camisa do Real Madrid" loading="lazy"></div>
+                    <div class="info">
+                        <h3>Real Madrid I 2026</h3>
+                        <p class="descricao">Toda branca, acabamento dourado</p>
+                        <span class="preco-antigo">R$ 449,90</span>
+                        <span class="preco">R$ 399,90</span>
+                        <span class="parcelas">ou 10x de R$ 39,99</span>
+                        <button class="btn-comprar">Adicionar ao carrinho</button>
+                    </div>
+                </article>
+
+                <!-- Produto 12 -->
+                <article class="produto" data-categoria="europeus" data-nome="Barcelona Blaugrana">
+                    <div class="foto"><img src="imagens/barcelona.jpg" alt="Camisa do Barcelona" loading="lazy"></div>
+                    <div class="info">
+                        <h3>Barcelona I 2026</h3>
+                        <p class="descricao">Listras azul e grená</p>
+                        <span class="preco">R$ 419,90</span>
+                        <span class="parcelas">ou 10x de R$ 41,99</span>
+                        <button class="btn-comprar">Adicionar ao carrinho</button>
+                    </div>
+                </article>
+
+                <!-- Produto 13 -->
+                <article class="produto" data-categoria="europeus" data-nome="Manchester United Vermelha">
+                    <div class="foto"><img src="imagens/manchesterunited.jpg" alt="Camisa do Manchester United" loading="lazy"></div>
+                    <div class="info">
+                        <h3>Manchester United I 2026</h3>
+                        <p class="descricao">Vermelha com mangas pretas</p>
+                        <span class="preco">R$ 389,90</span>
+                        <span class="parcelas">ou 10x de R$ 38,99</span>
+                        <button class="btn-comprar">Adicionar ao carrinho</button>
+                    </div>
+                </article>
+
+                <!-- Produto 14 -->
+                <article class="produto" data-categoria="selecoes" data-nome="Seleção Brasileira Amarela Brasil">
+                    <div class="foto"><img src="imagens/brasil.jpg" alt="Camisa do Seleção Brasileira" loading="lazy"></div>
+                    <div class="info">
+                        <h3>Brasil I 2026</h3>
+                        <p class="descricao">A amarelinha, gola verde</p>
+                        <span class="preco-antigo">R$ 399,90</span>
+                        <span class="preco">R$ 349,90</span>
+                        <span class="parcelas">ou 10x de R$ 34,99</span>
+                        <button class="btn-comprar">Adicionar ao carrinho</button>
+                    </div>
+                </article>
+
+                <!-- Produto 15 -->
+                <article class="produto" data-categoria="selecoes" data-nome="Seleção Argentina Albiceleste">
+                    <div class="foto"><img src="imagens/argentina.jpg" alt="Camisa do Seleção Argentina" loading="lazy"></div>
+                    <div class="info">
+                        <h3>Argentina I 2026</h3>
+                        <p class="descricao">Listras celeste e branco</p>
+                        <span class="preco">R$ 379,90</span>
+                        <span class="parcelas">ou 10x de R$ 37,99</span>
+                        <button class="btn-comprar">Adicionar ao carrinho</button>
+                    </div>
+                </article>
+
+            <!-- Produto 16 -->
+                <article class="produto" data-categoria="selecoes" data-nome="Seleção Alemanha Albiceleste">
+                    <div class="foto"><img src="imagens/alemanha.jpg" alt="Camisa da Seleção Alemanha" loading="lazy"></div>
+                    <div class="info">
+                        <h3>Alemanha I 2026</h3>
+                        <p class="descricao">Camisa branca com padrões em losango</p>
+                        <span class="preco">R$ 379,90</span>
+                        <span class="parcelas">ou 10x de R$ 37,99</span>
+                        <button class="btn-comprar">Adicionar ao carrinho</button>
+                    </div>
+                </article>
+            </div>
+
+            <!-- Mensagem quando a busca não encontra nada -->
+            <p id="sem-resultado" class="sem-resultado" hidden>
+                Nenhuma camisa encontrada. Tente buscar por outro time ou limpe a busca.
+            </p>
+        </section>
+    </main>
+
+    <!-- RODAPÉ -->
+    <footer id="contato">
+        <div class="rodape-colunas">
+            <div>
+                <h4>+90 Sports</h4>
+                <p>Camisas oficiais e réplicas de clubes e seleções.</p>
+            </div>
+            <div>
+                <h4>Atendimento</h4>
+                <p>contato@mais90sports.com.br</p>
+                <p>Segunda a sexta, 9h às 18h</p>
+            </div>
+            <div>
+                <h4>Compre com segurança</h4>
+                <p>Pix · Boleto · Cartão de crédito</p>
+            </div>
+        </div>
+        <p class="subtexto">&copy; 2026 +90 Sports - Projeto desenvolvido na aula de Desenvolvimento de Sistemas.</p>
+    </footer>
+
+    <!-- Botão fixo (position: fixed, como no div04.html) -->
+    <a href="#topo" class="voltar-topo" aria-label="Voltar ao topo">↑</a>
+
+    <script>
+        // ---------- Variáveis ----------
+        var campoBusca = document.getElementById("campo-busca");
+        var formBusca = document.getElementById("form-busca");
+        var produtos = document.querySelectorAll(".produto");
+        var botoesFiltro = document.querySelectorAll(".filtro");
+        var infoResultado = document.getElementById("resultado-info");
+        var semResultado = document.getElementById("sem-resultado");
+        var contador = document.getElementById("contador-carrinho");
+
+        var filtroAtual = "todos";
+        var totalCarrinho = 0;
+
+        // ---------- Remove acentos e deixa minúsculo (para a busca ignorar "São" x "sao") ----------
+        function normalizar(texto) {
+            return texto.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+        }
+
+        // ---------- Mostra só os produtos que combinam com categoria + texto da busca ----------
+        function atualizarCatalogo() {
+            var termo = normalizar(campoBusca.value.trim());
+            var visiveis = 0;
+
+            for (var i = 0; i < produtos.length; i++) {
+                var p = produtos[i];
+                var texto = normalizar(p.getAttribute("data-nome") + " " + p.querySelector("h3").textContent);
+                var categoriaOk = (filtroAtual === "todos" || p.getAttribute("data-categoria") === filtroAtual);
+                var buscaOk = texto.indexOf(termo) !== -1;
+
+                if (categoriaOk && buscaOk) {
+                    p.hidden = false;
+                    visiveis++;
+                } else {
+                    p.hidden = true;
+                }
+            }
+
+            infoResultado.textContent = "Mostrando " + visiveis + (visiveis === 1 ? " camisa" : " camisas");
+            semResultado.hidden = visiveis !== 0;
+        }
+
+        // ---------- Marca o botão de filtro ativo ----------
+        function definirFiltro(filtro) {
+            filtroAtual = filtro;
+            for (var i = 0; i < botoesFiltro.length; i++) {
+                var ativo = botoesFiltro[i].getAttribute("data-filtro") === filtro;
+                botoesFiltro[i].classList.toggle("ativo", ativo);
+            }
+            atualizarCatalogo();
+        }
+
+        // ---------- Eventos ----------
+        campoBusca.addEventListener("input", atualizarCatalogo);
+
+        formBusca.addEventListener("submit", function (e) {
+            e.preventDefault(); // evita recarregar a página
+            atualizarCatalogo();
+            document.getElementById("catalogo").scrollIntoView();
+        });
+
+        for (var i = 0; i < botoesFiltro.length; i++) {
+            botoesFiltro[i].addEventListener("click", function () {
+                definirFiltro(this.getAttribute("data-filtro"));
+            });
+        }
+
+        // Links do menu que também filtram
+        var linksMenu = document.querySelectorAll(".menu-lista a[data-filtro]");
+        for (var j = 0; j < linksMenu.length; j++) {
+            linksMenu[j].addEventListener("click", function () {
+                definirFiltro(this.getAttribute("data-filtro"));
+            });
+        }
+
+        // Botões "Adicionar ao carrinho"
+        var botoesComprar = document.querySelectorAll(".btn-comprar");
+        for (var k = 0; k < botoesComprar.length; k++) {
+            botoesComprar[k].addEventListener("click", function () {
+                totalCarrinho++;
+                contador.textContent = totalCarrinho;
+                this.textContent = "Adicionada ✓";
+                this.classList.add("adicionado");
+            });
+        }
+    </script>
+</body>
+</html>

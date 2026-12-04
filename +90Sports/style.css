@@ -1,0 +1,583 @@
+/* ==========================================================
+   0. VARIÁVEIS DE COR (custom properties)
+   Mudou a cor aqui, muda no site inteiro
+   ========================================================== */
+:root {
+    --laranja: #ea580c;
+    --laranja-escuro: #c2410c;
+    --laranja-claro: #ffa94d;
+    --creme: #fff7ef;
+    --tinta: #1c1917;
+    --destaque: #1c1917;
+    --cinza: #6b5e55;
+    --borda: #ecd9c6;
+}
+
+/* ==========================================================
+   1. SELETOR UNIVERSAL (*) - reset básico
+   ========================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* ==========================================================
+   2. SELETORES DE TAG
+   ========================================================== */
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 130px; /* o menu fixo não cobre o título ao rolar */
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Verdana, sans-serif;
+    background-color: var(--creme);
+    color: var(--tinta);
+    line-height: 1.6;
+}
+
+h1, h2, h3, h4, .logo {
+    font-family: 'Arial Narrow', Impact, sans-serif;
+}
+
+button, input {
+    font-family: inherit;
+    font-size: 1rem;
+}
+
+/* Foco visível para quem navega pelo teclado */
+a:focus-visible, button:focus-visible, input:focus-visible {
+    outline: 3px solid var(--destaque);
+    outline-offset: 2px;
+}
+
+/* ==========================================================
+   3. FAIXA DE AVISO + CABEÇALHO (#id)
+   ========================================================== */
+.faixa-aviso {
+    background-color: var(--destaque);
+    color: #fff;
+    text-align: center;
+    font-size: 0.9rem;
+    font-weight: 600;
+    padding: 6px 12px;
+}
+
+#topo {
+    background-color: var(--laranja);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+.cabecalho {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 14px 20px;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+.logo {
+    color: #fff;
+    font-size: 2rem;
+    font-weight: 800;
+    text-decoration: none;
+    letter-spacing: 0.5px;
+}
+
+/* Seletor descendente: só o "10" dentro do logo */
+.logo span {
+    color: var(--destaque);
+}
+
+/* ==========================================================
+   4. BARRA DE PESQUISA
+   ========================================================== */
+.busca {
+    flex: 1;
+    display: flex;
+}
+
+.busca input[type="search"] {
+    flex: 1;
+    min-width: 0;
+    padding: 11px 16px;
+    border: 2px solid #fff;
+    border-right: none;
+    border-radius: 6px 0 0 6px;
+    background-color: #fff;
+    color: var(--tinta);
+}
+
+.busca button {
+    padding: 0 22px;
+    border: 2px solid var(--destaque);
+    border-radius: 0 6px 6px 0;
+    background-color: var(--destaque);
+    color: #fff;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.busca button:hover {
+    background-color: #3a332d;
+}
+
+.carrinho {
+    color: #fff;
+    text-decoration: none;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.carrinho span {
+    display: inline-block;
+    min-width: 24px;
+    padding: 0 6px;
+    border-radius: 12px;
+    background-color: #fff;
+    color: var(--destaque);
+    text-align: center;
+    font-size: 0.85rem;
+    font-weight: 700;
+}
+
+/* ==========================================================
+   5. MENU DE CATEGORIAS (flexbox + pseudo-classe :hover)
+   ========================================================== */
+.menu {
+    background-color: var(--laranja-escuro);
+}
+
+.menu-lista {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    list-style: none;
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    overflow-x: auto; /* no celular o menu rola de lado */
+}
+
+.menu-lista li a {
+    display: block;
+    padding: 10px 14px;
+    color: #fff;
+    text-decoration: none;
+    font-weight: 500;
+    white-space: nowrap;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.menu-lista li a:hover {
+    background-color: rgba(255, 255, 255, 0.15);
+}
+
+/* Empurra o último item (Fale conosco) para a direita */
+.menu-lista li:last-child {
+    margin-left: auto;
+}
+
+/* Seletor de múltiplas classes / especificidade maior que o de cima */
+.menu-lista li a.btn-destaque {
+    color: #fff;
+    background-color: var(--destaque);
+    font-weight: 700;
+}
+
+.menu-lista li a.btn-destaque:hover {
+    color: var(--laranja-escuro);
+    background-color: #fff;
+}
+
+/* ==========================================================
+   6. HERO (banner principal)
+   ========================================================== */
+.hero {
+    position: relative;      /* referência para o número absoluto */
+    overflow: hidden;
+    background-color: var(--laranja-escuro);
+    color: #fff;
+    padding: 90px 20px;
+    /* listras decorativas */
+    background-image: repeating-linear-gradient(
+        90deg,
+        var(--laranja-escuro) 0,
+        var(--laranja-escuro) 80px,
+        #cc4a12 80px,
+        #cc4a12 160px
+    );
+}
+
+.hero-texto {
+    position: relative;
+    z-index: 1;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding-right: 40%;
+}
+
+.hero h1 {
+    font-size: 4rem;
+    line-height: 1;
+    font-weight: 800;
+    margin-bottom: 16px;
+    max-width: 560px;
+}
+
+.hero p {
+    font-size: 1.15rem;
+    color: #fff1e4;
+    max-width: 480px;
+    margin-bottom: 28px;
+}
+
+/* position: absolute dentro de um pai com position: relative (div03.html) */
+.hero-numero {
+    position: absolute;
+    right: 5%;
+    bottom: -60px;
+    font-family: Impact, sans-serif;
+    font-size: 20rem;
+    font-weight: 800;
+    line-height: 1;
+    color: var(--laranja-claro);
+    opacity: 0.95;
+    user-select: none;
+}
+
+.btn-primario {
+    display: inline-block;
+    background-color: #fff;
+    color: var(--laranja-escuro);
+    text-decoration: none;
+    padding: 13px 30px;
+    border-radius: 6px;
+    font-weight: 700;
+    transition: transform 0.2s, background-color 0.2s;
+}
+
+.btn-primario:hover {
+    background-color: var(--destaque);
+    color: #fff;
+    transform: translateY(-3px);
+}
+
+/* ==========================================================
+   7. BENEFÍCIOS (3 colunas)
+   ========================================================== */
+.beneficios {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 28px 20px;
+    display: flex;
+    gap: 20px;
+    justify-content: space-between;
+    flex-wrap: wrap;
+}
+
+.beneficio {
+    flex: 1;
+    min-width: 220px;
+    padding-left: 14px;
+    border-left: 4px solid var(--laranja);
+}
+
+.beneficio strong {
+    display: block;
+    font-family: 'Arial Narrow', sans-serif;
+    font-size: 1.3rem;
+}
+
+.beneficio span {
+    color: var(--cinza);
+    font-size: 0.95rem;
+}
+
+/* ==========================================================
+   8. CATÁLOGO
+   ========================================================== */
+.secao-catalogo {
+    max-width: 1200px;
+    margin: 30px auto 60px;
+    padding: 0 20px;
+}
+
+.titulo-secao {
+    font-size: 2.4rem;
+    font-weight: 800;
+    margin-bottom: 18px;
+}
+
+.filtros {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+}
+
+.filtro {
+    padding: 8px 20px;
+    border: 2px solid var(--laranja-escuro);
+    border-radius: 30px;
+    background-color: transparent;
+    color: var(--laranja-escuro);
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.filtro:hover {
+    background-color: rgba(194, 65, 12, 0.1);
+}
+
+/* Múltiplas classes: botão que tem .filtro E .ativo */
+.filtro.ativo {
+    background-color: var(--laranja-escuro);
+    color: #fff;
+}
+
+.resultado-info {
+    color: var(--cinza);
+    font-size: 0.95rem;
+    margin-bottom: 20px;
+}
+
+/* Grade de produtos: 4 colunas que se ajustam sozinhas */
+.produtos {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 24px;
+}
+
+/* O atributo hidden precisa vencer o display do CSS */
+.produto[hidden], .sem-resultado[hidden] {
+    display: none;
+}
+
+.produto {
+    display: flex;
+    flex-direction: column;
+    background-color: #fff;
+    border: 1px solid var(--borda);
+    border-radius: 10px;
+    overflow: hidden;
+    transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.produto:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 10px 24px rgba(28, 25, 23, 0.15);
+}
+
+.foto {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 280px;
+    background-color: #fff;
+}
+
+.info {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 18px;
+}
+
+.info h3 {
+    font-size: 1.4rem;
+    font-weight: 700;
+    line-height: 1.15;
+}
+
+.descricao {
+    color: var(--cinza);
+    font-size: 0.9rem;
+    margin: 4px 0 12px;
+}
+
+.preco-antigo {
+    color: var(--cinza);
+    font-size: 0.9rem;
+    text-decoration: line-through;
+}
+
+.preco {
+    font-family: 'Arial Narrow', sans-serif;
+    font-size: 1.9rem;
+    font-weight: 800;
+    line-height: 1.2;
+    color: var(--laranja-escuro);
+}
+
+.parcelas {
+    color: var(--cinza);
+    font-size: 0.85rem;
+    margin-bottom: 14px;
+}
+
+.btn-comprar {
+    margin-top: auto; /* gruda o botão no fim do card */
+    padding: 11px;
+    border: none;
+    border-radius: 6px;
+    background-color: var(--laranja-escuro);
+    color: #fff;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.btn-comprar:hover {
+    background-color: #9a3412;
+}
+
+.btn-comprar.adicionado {
+    background-color: var(--destaque);
+    color: #fff;
+}
+
+.sem-resultado {
+    padding: 40px 20px;
+    text-align: center;
+    color: var(--cinza);
+    font-size: 1.1rem;
+}
+
+/* ==========================================================
+   9. IMAGEM DA CAMISA
+   object-fit: contain mostra a foto inteira sem distorcer
+   ========================================================== */
+.foto {
+    padding: 12px;
+    background-color: #fff;
+}
+
+.foto img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transition: transform 0.3s;
+}
+
+.produto:hover .foto img {
+    transform: scale(1.06);
+}
+
+/* ==========================================================
+   11. RODAPÉ (#contato)
+   ========================================================== */
+#contato {
+    background-color: var(--tinta);
+    color: #fff;
+    padding: 40px 20px 24px;
+}
+
+.rodape-colunas {
+    max-width: 1200px;
+    margin: 0 auto 28px;
+    display: flex;
+    gap: 40px;
+    flex-wrap: wrap;
+    justify-content: space-between;
+}
+
+.rodape-colunas > div {
+    flex: 1;
+    min-width: 220px;
+}
+
+/* Seletor de agrupamento (vírgula) */
+.rodape-colunas h4, .rodape-colunas p {
+    margin-bottom: 6px;
+}
+
+.rodape-colunas h4 {
+    color: var(--laranja-claro);
+    font-size: 1.3rem;
+}
+
+.rodape-colunas p {
+    color: #c5cec9;
+    font-size: 0.95rem;
+}
+
+.subtexto {
+    text-align: center;
+    font-size: 0.85rem;
+    color: #8a9791;
+}
+
+/* ==========================================================
+   12. BOTÃO FIXO NA TELA (position: fixed, igual ao div04.html)
+   ========================================================== */
+.voltar-topo {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    width: 46px;
+    height: 46px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background-color: var(--laranja);
+    color: #fff;
+    text-decoration: none;
+    font-size: 1.4rem;
+    font-weight: 700;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+/* ==========================================================
+   13. RESPONSIVO (celular e tablet) - @media
+   ========================================================== */
+@media (max-width: 800px) {
+    .cabecalho {
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .busca {
+        order: 3;           /* barra de pesquisa desce para uma linha própria */
+        flex-basis: 100%;
+    }
+
+    .carrinho {
+        margin-left: auto;
+    }
+
+    .hero {
+        padding: 60px 20px 120px;
+    }
+
+    .hero-texto {
+        padding-right: 0;
+    }
+
+    .hero h1 {
+        font-size: 2.8rem;
+    }
+
+    .hero-numero {
+        font-size: 10rem;
+        right: 0;
+        bottom: -30px;
+        opacity: 0.35;
+    }
+}
+
+/* Respeita quem prefere menos animação */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+}
