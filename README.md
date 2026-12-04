@@ -1,2 +1,2 @@
-# -90Sports
+# 90Sports
 Loja de camisas de time
