@@ -1,2 +1,2 @@
 # 90Sports
-Loja de camisas de time
+Site da +90 Sports, loja de camisas de time.
